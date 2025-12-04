@@ -206,3 +206,4 @@ System.IO.IOException: Failed to bind to address http://127.0.0.1:3000: address 
 2025-12-05 01:21:19.589 +02:00 [INF] Executed endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
 2025-12-05 01:21:19.590 +02:00 [INF] HTTP GET /api/surveys responded 200 in 11.5235 ms
 2025-12-05 01:21:19.593 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:3000/api/surveys - 200 null application/json; charset=utf-8 18.2865ms
+2025-12-05 01:34:48.525 +02:00 [INF] Application is shutting down...
