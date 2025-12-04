@@ -1,0 +1,81 @@
+2025-12-05 00:45:34.608 +02:00 [INF] Starting Survey API application
+2025-12-05 00:45:35.801 +02:00 [INF] Survey API started successfully
+2025-12-05 00:45:35.919 +02:00 [INF] User profile is available. Using 'C:\Users\dimit\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-12-05 00:45:35.933 +02:00 [INF] Creating key {7bdbc8b2-74c0-45b4-a0dd-37aa9e2374f9} with creation date 2025-12-04 22:45:35Z, activation date 2025-12-04 22:45:35Z, and expiration date 2026-03-04 22:45:35Z.
+2025-12-05 00:45:35.954 +02:00 [INF] Writing data to file 'C:\Users\dimit\AppData\Local\ASP.NET\DataProtection-Keys\key-7bdbc8b2-74c0-45b4-a0dd-37aa9e2374f9.xml'.
+2025-12-05 00:45:36.138 +02:00 [INF] Now listening on: http://localhost:3000
+2025-12-05 00:45:36.141 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-05 00:45:36.143 +02:00 [INF] Hosting environment: Development
+2025-12-05 00:45:36.144 +02:00 [INF] Content root path: C:\apps\domain-driven-architecture-vue\backend\SurveyApi
+2025-12-05 00:46:01.507 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:3000/api/surveys - null null
+2025-12-05 00:46:01.550 +02:00 [WRN] Failed to determine the https port for redirect.
+2025-12-05 00:46:01.553 +02:00 [INF] CORS policy execution successful.
+2025-12-05 00:46:01.636 +02:00 [INF] Executing endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:46:01.652 +02:00 [INF] Route matched with {action = "GetAll", controller = "Surveys"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[SurveyApi.Application.DTOs.SurveyDto]]] GetAll() on controller SurveyApi.Controllers.SurveysController (SurveyApi).
+2025-12-05 00:46:02.091 +02:00 [WRN] The property 'Question.Options' is a collection or enumeration type with a value converter but with no value comparer. Set a value comparer to ensure the collection/enumeration elements are compared correctly.
+2025-12-05 00:46:02.318 +02:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectListIterator`2[[SurveyApi.Domain.Entities.Survey, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[SurveyApi.Application.DTOs.SurveyDto, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-05 00:46:02.353 +02:00 [INF] Executed action SurveyApi.Controllers.SurveysController.GetAll (SurveyApi) in 696.5926ms
+2025-12-05 00:46:02.357 +02:00 [INF] Executed endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:46:02.360 +02:00 [INF] HTTP GET /api/surveys responded 200 in 832.2374 ms
+2025-12-05 00:46:02.367 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:3000/api/surveys - 200 null application/json; charset=utf-8 860.4985ms
+2025-12-05 00:46:12.164 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:3000/swagger/index.html - null null
+2025-12-05 00:46:12.208 +02:00 [INF] HTTP GET /swagger/index.html responded 200 in 39.1146 ms
+2025-12-05 00:46:12.214 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:3000/swagger/index.html - 200 null text/html;charset=utf-8 48.7374ms
+2025-12-05 00:46:12.552 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:3000/swagger/v1/swagger.json - null null
+2025-12-05 00:46:12.669 +02:00 [INF] HTTP GET /swagger/v1/swagger.json responded 200 in 112.0369 ms
+2025-12-05 00:46:12.672 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:3000/swagger/v1/swagger.json - 200 null application/json;charset=utf-8 120.4004ms
+2025-12-05 00:46:16.925 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:3000/api/Surveys - null null
+2025-12-05 00:46:16.933 +02:00 [INF] Executing endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:46:16.936 +02:00 [INF] Route matched with {action = "GetAll", controller = "Surveys"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[SurveyApi.Application.DTOs.SurveyDto]]] GetAll() on controller SurveyApi.Controllers.SurveysController (SurveyApi).
+2025-12-05 00:46:16.949 +02:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectListIterator`2[[SurveyApi.Domain.Entities.Survey, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[SurveyApi.Application.DTOs.SurveyDto, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-05 00:46:16.953 +02:00 [INF] Executed action SurveyApi.Controllers.SurveysController.GetAll (SurveyApi) in 15.1989ms
+2025-12-05 00:46:16.956 +02:00 [INF] Executed endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:46:16.958 +02:00 [INF] HTTP GET /api/Surveys responded 200 in 26.7831 ms
+2025-12-05 00:46:16.961 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:3000/api/Surveys - 200 null application/json; charset=utf-8 35.7051ms
+2025-12-05 00:47:35.251 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:3000/api/surveys - null null
+2025-12-05 00:47:35.255 +02:00 [INF] CORS policy execution failed.
+2025-12-05 00:47:35.256 +02:00 [INF] Request origin http://localhost:5174 does not have permission to access the resource.
+2025-12-05 00:47:35.263 +02:00 [INF] Executing endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:47:35.265 +02:00 [INF] Route matched with {action = "GetAll", controller = "Surveys"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[SurveyApi.Application.DTOs.SurveyDto]]] GetAll() on controller SurveyApi.Controllers.SurveysController (SurveyApi).
+2025-12-05 00:47:35.309 +02:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectListIterator`2[[SurveyApi.Domain.Entities.Survey, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[SurveyApi.Application.DTOs.SurveyDto, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-05 00:47:35.314 +02:00 [INF] Executed action SurveyApi.Controllers.SurveysController.GetAll (SurveyApi) in 46.7484ms
+2025-12-05 00:47:35.318 +02:00 [INF] Executed endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:47:35.320 +02:00 [INF] HTTP GET /api/surveys responded 200 in 65.4552 ms
+2025-12-05 00:47:35.322 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:3000/api/surveys - 200 null application/json; charset=utf-8 71.4376ms
+2025-12-05 00:47:36.329 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:3000/api/surveys - null null
+2025-12-05 00:47:36.333 +02:00 [INF] CORS policy execution failed.
+2025-12-05 00:47:36.335 +02:00 [INF] Request origin http://localhost:5174 does not have permission to access the resource.
+2025-12-05 00:47:36.337 +02:00 [INF] Executing endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:47:36.338 +02:00 [INF] Route matched with {action = "GetAll", controller = "Surveys"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[SurveyApi.Application.DTOs.SurveyDto]]] GetAll() on controller SurveyApi.Controllers.SurveysController (SurveyApi).
+2025-12-05 00:47:36.342 +02:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectListIterator`2[[SurveyApi.Domain.Entities.Survey, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[SurveyApi.Application.DTOs.SurveyDto, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-05 00:47:36.344 +02:00 [INF] Executed action SurveyApi.Controllers.SurveysController.GetAll (SurveyApi) in 3.4248ms
+2025-12-05 00:47:36.347 +02:00 [INF] Executed endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:47:36.348 +02:00 [INF] HTTP GET /api/surveys responded 200 in 14.7504 ms
+2025-12-05 00:47:36.351 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:3000/api/surveys - 200 null application/json; charset=utf-8 22.5076ms
+2025-12-05 00:47:41.874 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:3000/api/surveys - null null
+2025-12-05 00:47:41.879 +02:00 [INF] CORS policy execution failed.
+2025-12-05 00:47:41.880 +02:00 [INF] Request origin http://localhost:5174 does not have permission to access the resource.
+2025-12-05 00:47:41.882 +02:00 [INF] Executing endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:47:41.884 +02:00 [INF] Route matched with {action = "GetAll", controller = "Surveys"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[SurveyApi.Application.DTOs.SurveyDto]]] GetAll() on controller SurveyApi.Controllers.SurveysController (SurveyApi).
+2025-12-05 00:47:41.887 +02:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectListIterator`2[[SurveyApi.Domain.Entities.Survey, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[SurveyApi.Application.DTOs.SurveyDto, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-05 00:47:41.889 +02:00 [INF] Executed action SurveyApi.Controllers.SurveysController.GetAll (SurveyApi) in 2.6457ms
+2025-12-05 00:47:41.891 +02:00 [INF] Executed endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:47:41.892 +02:00 [INF] HTTP GET /api/surveys responded 200 in 13.5470 ms
+2025-12-05 00:47:41.895 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:3000/api/surveys - 200 null application/json; charset=utf-8 21.2017ms
+2025-12-05 00:47:42.898 +02:00 [INF] Request starting HTTP/1.1 GET http://localhost:3000/api/surveys - null null
+2025-12-05 00:47:42.903 +02:00 [INF] CORS policy execution failed.
+2025-12-05 00:47:42.905 +02:00 [INF] Request origin http://localhost:5174 does not have permission to access the resource.
+2025-12-05 00:47:42.907 +02:00 [INF] Executing endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:47:42.908 +02:00 [INF] Route matched with {action = "GetAll", controller = "Surveys"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.ActionResult`1[System.Collections.Generic.IEnumerable`1[SurveyApi.Application.DTOs.SurveyDto]]] GetAll() on controller SurveyApi.Controllers.SurveysController (SurveyApi).
+2025-12-05 00:47:42.913 +02:00 [INF] Executing OkObjectResult, writing value of type 'System.Linq.Enumerable+SelectListIterator`2[[SurveyApi.Domain.Entities.Survey, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null],[SurveyApi.Application.DTOs.SurveyDto, SurveyApi, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]'.
+2025-12-05 00:47:42.916 +02:00 [INF] Executed action SurveyApi.Controllers.SurveysController.GetAll (SurveyApi) in 4.2741ms
+2025-12-05 00:47:42.918 +02:00 [INF] Executed endpoint 'SurveyApi.Controllers.SurveysController.GetAll (SurveyApi)'
+2025-12-05 00:47:42.920 +02:00 [INF] HTTP GET /api/surveys responded 200 in 16.9380 ms
+2025-12-05 00:47:42.924 +02:00 [INF] Request finished HTTP/1.1 GET http://localhost:3000/api/surveys - 200 null application/json; charset=utf-8 25.3535ms
+2025-12-05 01:06:30.928 +02:00 [INF] Starting Survey API application
+2025-12-05 01:06:31.886 +02:00 [INF] Survey API started successfully
+2025-12-05 01:06:31.919 +02:00 [INF] User profile is available. Using 'C:\Users\dimit\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-12-05 01:06:32.022 +02:00 [INF] Now listening on: http://localhost:3000
+2025-12-05 01:06:32.026 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-05 01:06:32.028 +02:00 [INF] Hosting environment: Development
+2025-12-05 01:06:32.030 +02:00 [INF] Content root path: C:\apps\domain-driven-architecture-vue\backend\SurveyApi
