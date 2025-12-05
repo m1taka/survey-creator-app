@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using SurveyApi.Domain.Entities;
 using SurveyApi.Domain.Repositories;
+using SurveyApi.Domain.Exceptions;
 using SurveyApi.Infrastructure.Persistence;
 
 namespace SurveyApi.Infrastructure.Repositories;
@@ -46,11 +47,11 @@ public class SurveyRepository : ISurveyRepository
     public async Task DeleteAsync(string id)
     {
         var survey = await GetByIdAsync(id);
-        if (survey != null)
-        {
-            _context.Surveys.Remove(survey);
-            await _context.SaveChangesAsync();
-        }
+        if (survey == null)
+            throw new SurveyNotFoundException(id);
+
+        _context.Surveys.Remove(survey);
+        await _context.SaveChangesAsync();
     }
 
     public async Task<bool> ExistsAsync(string id)

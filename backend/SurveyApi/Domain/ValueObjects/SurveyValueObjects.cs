@@ -1,3 +1,5 @@
+using SurveyApi.Domain.Exceptions;
+
 namespace SurveyApi.Domain.ValueObjects;
 
 public class SurveyTitle
@@ -12,10 +14,10 @@ public class SurveyTitle
     public static SurveyTitle Create(string title)
     {
         if (string.IsNullOrWhiteSpace(title))
-            throw new ArgumentException("Survey title cannot be empty");
+            throw new SurveyValidationException("Title", "Survey title cannot be empty");
 
         if (title.Length > 200)
-            throw new ArgumentException("Survey title cannot exceed 200 characters");
+            throw new SurveyValidationException("Title", "Survey title cannot exceed 200 characters");
 
         return new SurveyTitle(title.Trim());
     }
@@ -35,7 +37,7 @@ public class SurveyDescription
     public static SurveyDescription Create(string description)
     {
         if (description?.Length > 1000)
-            throw new ArgumentException("Survey description cannot exceed 1000 characters");
+            throw new SurveyValidationException("Description", "Survey description cannot exceed 1000 characters");
 
         return new SurveyDescription(description?.Trim() ?? string.Empty);
     }

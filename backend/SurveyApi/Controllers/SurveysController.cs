@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using SurveyApi.Application.Commands;
 using SurveyApi.Application.DTOs;
 using SurveyApi.Application.Queries;
+using SurveyApi.Domain.Exceptions;
 
 namespace SurveyApi.Controllers;
 
@@ -54,6 +55,11 @@ public class SurveysController : ControllerBase
 
             return Ok(survey);
         }
+        catch (SurveyNotFoundException ex)
+        {
+            _logger.LogWarning(ex, "Survey not found: {SurveyId}", id);
+            return NotFound(ex.Message);
+        }
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error retrieving survey {Id}", id);
@@ -77,8 +83,14 @@ public class SurveysController : ControllerBase
             var survey = await _mediator.Send(new CreateSurveyCommand(dto));
             return CreatedAtAction(nameof(GetById), new { id = survey.Id }, survey);
         }
+        catch (SurveyValidationException ex)
+        {
+            _logger.LogWarning(ex, "Survey validation failed");
+            return BadRequest(new { message = ex.Message, errors = ex.Errors });
+        }
         catch (ArgumentException ex)
         {
+            _logger.LogWarning(ex, "Invalid argument provided");
             return BadRequest(ex.Message);
         }
         catch (Exception ex)
@@ -105,12 +117,19 @@ public class SurveysController : ControllerBase
             var survey = await _mediator.Send(new UpdateSurveyCommand(id, dto));
             return Ok(survey);
         }
-        catch (KeyNotFoundException ex)
+        catch (SurveyNotFoundException ex)
         {
+            _logger.LogWarning(ex, "Survey not found: {SurveyId}", id);
             return NotFound(ex.Message);
+        }
+        catch (SurveyValidationException ex)
+        {
+            _logger.LogWarning(ex, "Survey validation failed");
+            return BadRequest(new { message = ex.Message, errors = ex.Errors });
         }
         catch (ArgumentException ex)
         {
+            _logger.LogWarning(ex, "Invalid argument provided");
             return BadRequest(ex.Message);
         }
         catch (Exception ex)
@@ -133,8 +152,9 @@ public class SurveysController : ControllerBase
             await _mediator.Send(new DeleteSurveyCommand(id));
             return NoContent();
         }
-        catch (KeyNotFoundException ex)
+        catch (SurveyNotFoundException ex)
         {
+            _logger.LogWarning(ex, "Survey not found: {SurveyId}", id);
             return NotFound(ex.Message);
         }
         catch (Exception ex)
@@ -158,12 +178,14 @@ public class SurveysController : ControllerBase
             var survey = await _mediator.Send(new PublishSurveyCommand(id));
             return Ok(survey);
         }
-        catch (KeyNotFoundException ex)
+        catch (SurveyNotFoundException ex)
         {
+            _logger.LogWarning(ex, "Survey not found: {SurveyId}", id);
             return NotFound(ex.Message);
         }
-        catch (InvalidOperationException ex)
+        catch (SurveyPublishException ex)
         {
+            _logger.LogWarning(ex, "Cannot publish survey: {SurveyId}", id);
             return BadRequest(ex.Message);
         }
         catch (Exception ex)
@@ -186,8 +208,9 @@ public class SurveysController : ControllerBase
             var survey = await _mediator.Send(new ArchiveSurveyCommand(id));
             return Ok(survey);
         }
-        catch (KeyNotFoundException ex)
+        catch (SurveyNotFoundException ex)
         {
+            _logger.LogWarning(ex, "Survey not found: {SurveyId}", id);
             return NotFound(ex.Message);
         }
         catch (Exception ex)

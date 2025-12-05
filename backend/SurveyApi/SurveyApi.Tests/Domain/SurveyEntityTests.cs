@@ -2,6 +2,7 @@ using Xunit;
 using FluentAssertions;
 using SurveyApi.Domain.Entities;
 using SurveyApi.Domain.Enums;
+using SurveyApi.Domain.Exceptions;
 
 namespace SurveyApi.Tests.Domain;
 
@@ -81,8 +82,8 @@ public class SurveyEntityTests
         Action act = () => survey.Publish();
 
         // Assert
-        act.Should().Throw<InvalidOperationException>()
-            .WithMessage("Cannot publish survey without questions");
+        act.Should().Throw<SurveyPublishException>()
+            .WithMessage("*at least one question*");
     }
 
     [Fact]

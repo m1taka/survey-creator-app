@@ -2,6 +2,7 @@ using MediatR;
 using SurveyApi.Application.DTOs;
 using SurveyApi.Application.Mappings;
 using SurveyApi.Domain.Repositories;
+using SurveyApi.Domain.Exceptions;
 
 namespace SurveyApi.Application.Commands;
 
@@ -41,7 +42,7 @@ public class UpdateSurveyCommandHandler : IRequestHandler<UpdateSurveyCommand, S
     {
         var survey = await _repository.GetByIdAsync(request.Id);
         if (survey == null)
-            throw new KeyNotFoundException($"Survey with id {request.Id} not found");
+            throw new SurveyNotFoundException(request.Id);
 
         survey.UpdateFromDto(request.Dto);
         var updated = await _repository.UpdateAsync(survey);
@@ -84,7 +85,7 @@ public class PublishSurveyCommandHandler : IRequestHandler<PublishSurveyCommand,
     {
         var survey = await _repository.GetByIdAsync(request.Id);
         if (survey == null)
-            throw new KeyNotFoundException($"Survey with id {request.Id} not found");
+            throw new SurveyNotFoundException(request.Id);
 
         survey.Publish();
         var updated = await _repository.UpdateAsync(survey);
@@ -108,7 +109,7 @@ public class ArchiveSurveyCommandHandler : IRequestHandler<ArchiveSurveyCommand,
     {
         var survey = await _repository.GetByIdAsync(request.Id);
         if (survey == null)
-            throw new KeyNotFoundException($"Survey with id {request.Id} not found");
+            throw new SurveyNotFoundException(request.Id);
 
         survey.Archive();
         var updated = await _repository.UpdateAsync(survey);

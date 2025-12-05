@@ -6,6 +6,7 @@ using SurveyApi.Application.DTOs;
 using SurveyApi.Domain.Entities;
 using SurveyApi.Domain.Repositories;
 using SurveyApi.Domain.Enums;
+using SurveyApi.Domain.Exceptions;
 
 namespace SurveyApi.Tests.Application;
 
@@ -89,7 +90,7 @@ public class UpdateSurveyCommandHandlerTests
     }
 
     [Fact]
-    public async Task Handle_WhenSurveyNotFound_ShouldThrowKeyNotFoundException()
+    public async Task Handle_WhenSurveyNotFound_ShouldThrowSurveyNotFoundException()
     {
         // Arrange
         var surveyId = "nonexistent";
@@ -109,8 +110,8 @@ public class UpdateSurveyCommandHandlerTests
         Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<KeyNotFoundException>()
-            .WithMessage($"Survey with id {surveyId} not found");
+        await act.Should().ThrowAsync<SurveyNotFoundException>()
+            .Where(ex => ex.SurveyId == surveyId);
     }
 }
 
@@ -180,7 +181,7 @@ public class PublishSurveyCommandHandlerTests
     }
 
     [Fact]
-    public async Task Handle_WhenSurveyNotFound_ShouldThrowKeyNotFoundException()
+    public async Task Handle_WhenSurveyNotFound_ShouldThrowSurveyNotFoundException()
     {
         // Arrange
         var surveyId = "nonexistent";
@@ -193,8 +194,8 @@ public class PublishSurveyCommandHandlerTests
         Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<KeyNotFoundException>()
-            .WithMessage($"Survey with id {surveyId} not found");
+        await act.Should().ThrowAsync<SurveyNotFoundException>()
+            .Where(ex => ex.SurveyId == surveyId);
     }
 }
 
@@ -233,7 +234,7 @@ public class ArchiveSurveyCommandHandlerTests
     }
 
     [Fact]
-    public async Task Handle_WhenSurveyNotFound_ShouldThrowKeyNotFoundException()
+    public async Task Handle_WhenSurveyNotFound_ShouldThrowSurveyNotFoundException()
     {
         // Arrange
         var surveyId = "nonexistent";
@@ -246,7 +247,7 @@ public class ArchiveSurveyCommandHandlerTests
         Func<Task> act = async () => await _handler.Handle(command, CancellationToken.None);
 
         // Assert
-        await act.Should().ThrowAsync<KeyNotFoundException>()
-            .WithMessage($"Survey with id {surveyId} not found");
+        await act.Should().ThrowAsync<SurveyNotFoundException>()
+            .Where(ex => ex.SurveyId == surveyId);
     }
 }

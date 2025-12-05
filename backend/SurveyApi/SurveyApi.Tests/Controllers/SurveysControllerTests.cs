@@ -8,6 +8,7 @@ using SurveyApi.Controllers;
 using SurveyApi.Application.Commands;
 using SurveyApi.Application.Queries;
 using SurveyApi.Application.DTOs;
+using SurveyApi.Domain.Exceptions;
 
 namespace SurveyApi.Tests.Controllers;
 
@@ -181,7 +182,7 @@ public class SurveysControllerTests
         var updateDto = new UpdateSurveyDto { Title = "Title" };
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<UpdateSurveyCommand>(), It.IsAny<CancellationToken>()))
-            .ThrowsAsync(new KeyNotFoundException($"Survey with id {surveyId} not found"));
+            .ThrowsAsync(new SurveyNotFoundException(surveyId));
 
         // Act
         var result = await _controller.Update(surveyId, updateDto);
@@ -213,7 +214,7 @@ public class SurveysControllerTests
         var surveyId = "nonexistent";
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<DeleteSurveyCommand>(), It.IsAny<CancellationToken>()))
-            .ThrowsAsync(new KeyNotFoundException($"Survey with id {surveyId} not found"));
+            .ThrowsAsync(new SurveyNotFoundException(surveyId));
 
         // Act
         var result = await _controller.Delete(surveyId);
@@ -252,14 +253,14 @@ public class SurveysControllerTests
         var surveyId = "123";
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<PublishSurveyCommand>(), It.IsAny<CancellationToken>()))
-            .ThrowsAsync(new InvalidOperationException("Cannot publish survey without questions"));
+            .ThrowsAsync(new SurveyPublishException("Survey must have at least one question before publishing"));
 
         // Act
         var result = await _controller.Publish(surveyId);
 
         // Assert
         var badRequestResult = result.Result.Should().BeOfType<BadRequestObjectResult>().Subject;
-        badRequestResult.Value.Should().Be("Cannot publish survey without questions");
+        badRequestResult.Value.Should().Be("Survey must have at least one question before publishing");
     }
 
     [Fact]
@@ -292,7 +293,7 @@ public class SurveysControllerTests
         var surveyId = "nonexistent";
 
         _mediatorMock.Setup(m => m.Send(It.IsAny<ArchiveSurveyCommand>(), It.IsAny<CancellationToken>()))
-            .ThrowsAsync(new KeyNotFoundException($"Survey with id {surveyId} not found"));
+            .ThrowsAsync(new SurveyNotFoundException(surveyId));
 
         // Act
         var result = await _controller.Archive(surveyId);

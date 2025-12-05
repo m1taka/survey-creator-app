@@ -1,5 +1,6 @@
 using SurveyApi.Domain.Common;
 using SurveyApi.Domain.Enums;
+using SurveyApi.Domain.Exceptions;
 
 namespace SurveyApi.Domain.Entities;
 
@@ -37,7 +38,7 @@ public class Survey : BaseEntity
     public void Publish()
     {
         if (Questions.Count == 0)
-            throw new InvalidOperationException("Cannot publish survey without questions");
+            throw new SurveyPublishException("Survey must have at least one question before publishing");
 
         Status = SurveyStatus.Published;
         UpdatedAt = DateTime.UtcNow;
